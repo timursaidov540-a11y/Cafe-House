@@ -1,0 +1,127 @@
+/* Цвета: светлая тема по умолчанию, тёмная — через data-theme="dark" (кнопка в шапке) */
+:root {
+  --bg: #f6efe6;
+  --text: #3d2b1f;
+  --accent: #a0744f;
+  --card: #fffaf4;
+  --muted: #9a8270;
+  --shadow: rgba(60, 40, 25, 0.12);
+}
+:root[data-theme='dark'] {
+  --bg: #1d1612;
+  --text: #f2e8dc;
+  --accent: #d4a373;
+  --card: #2a211b;
+  --muted: #a8937f;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.5s, color 0.5s;
+}
+h1, h2, h3 { font-family: Georgia, serif; margin: 0 0 12px; }
+h2 { font-size: 2.2rem; text-align: center; }
+
+/* Шапка */
+.header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6%; background: var(--card); box-shadow: 0 2px 12px var(--shadow);
+}
+.logo { font-family: Georgia, serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); text-decoration: none; }
+.header nav a { margin-left: 20px; color: var(--text); text-decoration: none; position: relative; }
+.header nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -5px;
+  width: 0; height: 2px; background: var(--accent); transition: width 0.3s;
+}
+.header nav a:hover::after { width: 100%; }
+.controls { display: flex; gap: 10px; align-items: center; }
+.controls button { border: none; background: none; font-size: 1.3rem; cursor: pointer; transition: transform 0.3s; }
+.controls button:hover { transform: rotate(20deg); }
+
+/* Герой */
+.hero {
+  position: relative; height: 85vh;
+  background-size: cover; background-position: center;
+  display: flex; align-items: center; justify-content: center; text-align: center; color: #fff;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(rgba(30, 18, 10, 0.3), rgba(30, 18, 10, 0.7));
+}
+.hero-content { position: relative; padding: 0 20px; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); color: #fff; }
+.hero p { font-size: 1.2rem; margin-bottom: 28px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fadeUp 1s ease both; }
+.delay { animation-delay: 0.3s; }
+
+/* Появление блоков при прокрутке */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* Кнопки и карточки */
+.btn {
+  display: inline-block; padding: 12px 28px; border: none; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px var(--shadow); }
+.block { padding: 60px 6%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+.card, .dish {
+  background: var(--card); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 6px 20px var(--shadow); transition: transform 0.3s, box-shadow 0.3s;
+}
+.card { padding: 28px; }
+.card:hover, .dish:hover { transform: translateY(-6px); box-shadow: 0 14px 30px var(--shadow); }
+.card .icon { font-size: 2.2rem; }
+.dish { animation: fadeUp 0.6s ease both; }
+.dish img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.5s; }
+.dish:hover img { transform: scale(1.08); }
+.dish-body { padding: 16px 18px; }
+.dish-body h3 { font-size: 1.1rem; }
+.price { color: var(--accent); font-weight: 700; margin: 0; }
+
+/* Вкладки меню */
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 24px 0 36px; }
+.tab {
+  padding: 9px 20px; border-radius: 999px; border: 1px solid var(--accent);
+  background: transparent; color: var(--text); cursor: pointer; transition: all 0.3s;
+}
+.tab.active, .tab:hover { background: var(--accent); color: #fff; }
+
+/* Формы */
+.booking-form {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; max-width: 900px; margin: 0 auto;
+}
+.booking-form .btn { grid-column: 1 / -1; }
+input, select {
+  padding: 12px 14px; border-radius: 12px; border: 1px solid var(--muted);
+  background: var(--card); color: var(--text); font-size: 1rem;
+}
+.success { color: #3a8c4a; font-weight: 600; text-align: center; margin-top: 16px; animation: fadeUp 0.6s ease both; }
+.error { color: #c0392b; text-align: center; margin-top: 12px; }
+
+/* Таблицы в админке */
+table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+td { padding: 10px; border-bottom: 1px solid var(--muted); }
+
+/* Подвал */
+.footer { text-align: center; padding: 60px 6%; background: var(--card); }
+.footer p { margin: 6px 0; }
+
+@media (max-width: 700px) {
+  .header { flex-direction: column; gap: 12px; }
+  .header nav a { margin: 0 8px; }
+}
